@@ -1,5 +1,5 @@
 class RedirectsController < ApplicationController
-  skip_before_action :verify_authenticity_token
+  skip_before_action :authenticate_user!, raise: false
 
   def show
     @link = Link.find_by!(short_code: params[:short_code])
